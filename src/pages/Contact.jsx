@@ -1,24 +1,11 @@
 import React from "react";
 import {Container} from 'react-bootstrap';
 
-import icon from '../assets/niche.webp';
-
 import '../styles/Contact.css';
 
 const Contact = () => {
   return (
     <>
-        <title>Contact — David Macé, éducateur canin à Paris</title>
-        <meta name="description" content="Contactez David Macé pour un premier échange téléphonique gratuit. Email,
-téléphone, formulaire en ligne. Réponse rapide. Paris et proche banlieue."></meta>
-        <link rel="icon" href={icon} />
-        <meta property="og:title" content="Contact — David Macé, éducateur canin à Paris" />
-        <meta property="og:description" content="Contactez David Macé pour un premier échange téléphonique gratuit. Email, téléphone, formulaire en ligne. Réponse rapide. Paris et proche banlieue." />
-        <meta property="og:url" content="https://davidmace.fr/contact" />
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:site_name" content="David Macé — Éducateur canin" />
-        <link rel="canonical" href="https://davidmace.fr/contact" />
       <div className={"banner"}>
         <div>
           <Container data-scroll-index='1' style={{textAlign:'center'}}>
@@ -145,6 +132,5 @@ téléphone, formulaire en ligne. Réponse rapide. Paris et proche banlieue."></
     </>
   );
 };
-
 
 export default Contact;

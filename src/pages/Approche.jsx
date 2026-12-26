@@ -3,25 +3,11 @@ import {Container, Col, Row} from 'react-bootstrap';
 
 import '../styles/Approche.css';
 
-import icon from '../assets/niche.webp';
 import david_gaston_reading from '../assets/pictures_gaston_david/chien_maitre_ville_paris_education_positive.webp';
-
 
 const Approche = () => {
   return (
     <>
-        <title>Mon approche de l'éducation canine — David Macé, Paris</title>
-        <meta name="description" content="Une éducation canine individualisée, non coercitive, adaptée à votre chien
-et à la vie urbaine parisienne. Découvrez ma méthode et mon parcours de
-formation."></meta>
-        <link rel="icon" href={icon} />
-        <meta property="og:title" content="Mon approche de l'éducation canine — David Macé, Paris" />
-        <meta property="og:description" content="Une éducation canine individualisée, non coercitive, adaptée à votre chien et à la vie urbaine parisienne. Découvrez ma méthode et mon parcours de formation." />
-        <meta property="og:url" content="https://davidmace.fr/approche" />
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:site_name" content="David Macé — Éducateur canin" />
-        <link rel="canonical" href="https://davidmace.fr/approche" />
       <div className={"banner"}>
           <div>
             <Container data-scroll-index='1' style={{textAlign:'center'}}>
@@ -69,7 +55,7 @@ formation."></meta>
         
         <Row className="align-items-center text-center g-0" style={{marginTop:'4rem', justifyContent:'center'}}>  
           <Col style={{display:'flex', justifyContent:'center'}}>
-            <button className="button" onClick={() => window.location.href='/contact'}>
+            <button className="button" onClick={() => window.location.href='/contact/'}>
               Me contacter
             </button>
           </Col>

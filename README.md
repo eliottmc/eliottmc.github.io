@@ -1,70 +1,100 @@
-# Getting Started with Create React App
+# davidmace.fr
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Site vitrine de David Macé, éducateur canin comportementaliste à Paris.
+React + Vite, **prérendu en HTML statique au build**, publié sur GitHub Pages
+via `.github/workflows/deploy.yml` à chaque push sur `master`.
 
-## Available Scripts
+## Commandes
 
-In the project directory, you can run:
+| Commande | Rôle |
+| --- | --- |
+| `npm run dev` | développement, rechargement à chaud (http://localhost:5173) |
+| `npm run build` | bundle + prérendu des pages + sitemap/robots + **vérification** |
+| `npm run preview` | sert `dist/` **avec les règles de GitHub Pages** (http://localhost:4173) |
+| `npm run verify` | rejoue les contrôles sur `dist/` sans rebuilder |
+| `npm run check:live` | interroge le site en ligne (codes HTTP, redirections, canonical) |
+| `npm run lint` | ESLint sur `src/` et `scripts/` |
 
-### `npm start`
+`npm run build` échoue — volontairement — si le résultat casserait l'indexation.
+Voir la liste des contrôles dans `scripts/verify-build.mjs`.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Ajouter ou modifier une page
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. Créer le composant dans `src/pages/`.
+2. Ajouter une entrée dans **`src/seo/site.config.mjs`** (`path`, `component`,
+   `title`, `description`, `priority`).
+3. Enregistrer le composant dans la table `PAGES` de `src/App.jsx`.
+4. `npm run build` — le fichier HTML, l'entrée du sitemap et les balises du
+   `<head>` sont générés à partir de cette seule entrée.
 
-### `npm test`
+Rien d'autre à toucher : ni sitemap, ni robots.txt, ni balises dans les
+composants.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Les trois règles à ne pas enfreindre
 
-### `npm run build`
+Elles sont la réponse à un an de problèmes d'indexation (404, boucles de
+redirection, pages jugées dupliquées). Chacune est vérifiée au build.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**1. Une page = un dossier avec son `index.html`, et l'URL se termine par `/`.**
+GitHub Pages n'a qu'une seule redirection : `/tarifs` → 301 → `/tarifs/` quand
+`tarifs/index.html` existe. Il ne sait pas faire l'inverse. Des fichiers plats
+(`tarifs.html`) font donc répondre `404` à `/tarifs/`, sans recours possible.
+Liens internes, `canonical` et sitemap utilisent tous la forme avec slash.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+**2. Aucune balise `<head>` dans les composants React.**
+React 19 remonte un `<title>` déclaré dans un composant vers le `<head>` sans
+supprimer celui déjà présent : la page se retrouve avec deux titres, et le
+premier — le mauvais — l'emporte. Titre, description, Open Graph et canonical
+sont injectés dans le HTML au build depuis `site.config.mjs` ; `RouteMeta.jsx`
+se contente de *mettre à jour* ces balises lors des navigations client.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**3. La page 404 ne redirige pas.**
+L'ancienne `404.html` renvoyait vers `/` en JavaScript en mémorisant le chemin,
+que l'accueil réécrivait ensuite dans l'URL : Googlebot y voyait une boucle de
+redirection. Toutes les pages existant désormais en vrai fichier, `404.html`
+n'est plus qu'une page d'erreur statique, en `noindex`, sans redirection.
 
-### `npm run eject`
+## Deux compromis assumés
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**Les anciennes URL en `.html` renvoient désormais 404.** `davidmace.fr/tarifs.html`
+répondait 200 ; avec un dossier par page, ce fichier n'existe plus. C'est
+délibéré : conserver `tarifs.html` *à côté* de `tarifs/index.html` ferait
+disparaître la redirection 301 de `/tarifs`, donc reviendrait au problème de
+départ. Ces URL ne figurent ni dans le sitemap, ni dans les liens du site, ni
+dans les rapports Search Console.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**La vignette de partage a une URL fixe.** `og-image.jpg` est servi depuis
+`src/public/`, sans empreinte dans le nom, pour que les aperçus déjà mis en
+cache par Facebook, LinkedIn ou WhatsApp restent valides. Revers de la médaille :
+remplacer la photo ne se propage pas tout seul — ces plateformes gardent
+l'ancienne image en cache pendant des semaines. Après un changement, passer
+l'URL dans le *Sharing Debugger* de Facebook et le *Post Inspector* de LinkedIn
+pour forcer une relecture. Les dimensions annoncées dans les balises sont
+comparées au fichier réel au build : une image régénérée à une autre taille
+fait échouer la vérification.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+**L'adresse postale est publiée deux fois.** Les mentions légales l'exigent, et
+les données structurées de l'accueil la reprennent — c'est la condition pour
+que Google affiche une fiche d'établissement. Elle y est donc aussi sous forme
+lisible par machine : pour la retirer un jour, penser à `site.config.mjs` en
+plus de `Legals.jsx`.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+**`check:live` est un détecteur, pas un verrou.** Il s'exécute *après*
+`deploy-pages` : il ne peut pas empêcher une mauvaise mise en ligne, seulement
+la signaler. Le vrai verrou est `verify-build.mjs`, qui tourne avant l'envoi de
+l'artefact. Un `check:live` rouge peut aussi venir d'un incident DNS passager :
+regarder le détail avant de conclure que le site est cassé.
 
-## Learn More
+## Après un déploiement
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. Le workflow interroge le site en ligne et échoue si quelque chose cloche.
+   À refaire à la main : `npm run check:live`.
+2. Dans la Search Console, travailler sur une **propriété de domaine**
+   (`davidmace.fr`, validée par DNS) plutôt que sur des propriétés par préfixe
+   d'URL : elle réunit `http`, `https`, `www` et l'apex en une seule vue.
+3. Renvoyer `sitemap.xml` pour que les nouvelles dates `lastmod` soient lues,
+   puis demander l'indexation des huit URL canoniques (Inspection d'URL).
+4. **Attendu, et non un problème :** les anciennes URL sans slash
+   (`/education`, `/prestations`) vont apparaître en « Page avec redirection »
+   le temps que Google bascule sur la version avec slash. Une 301 transmet la
+   totalité des signaux ; il n'y a rien à corriger.

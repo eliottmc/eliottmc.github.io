@@ -3,22 +3,9 @@ import {Container, Row} from 'react-bootstrap';
 
 import '../styles/Presta.css';
 
-import icon from '../assets/niche.webp';
-
 const Bilan = () => {
   return (
     <>
-        <title>Bilan éducatif et comportemental du chien — David Macé, Paris</title>
-        <meta name="description" content="Bilan comportemental complet à domicile, environ 2 heures. Comprendre votre
-chien, ses besoins, son histoire — pour poser des bases solides ensemble."></meta>
-        <link rel="icon" href={icon} />
-        <meta property="og:title" content="Bilan éducatif et comportemental du chien — Paris" />
-        <meta property="og:description" content="Bilan comportemental complet à domicile, environ 2 heures. Comprendre votre chien, ses besoins, son histoire — pour poser des bases solides ensemble." />
-        <meta property="og:url" content="https://davidmace.fr/bilan" />
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:site_name" content="David Macé — Éducateur canin" />
-        <link rel="canonical" href="https://davidmace.fr/bilan" />
       <div className={"banner"}>
         <div>
           <Container data-scroll-index='1' style={{textAlign:'center'}}>
@@ -50,7 +37,7 @@ chien, ses besoins, son histoire — pour poser des bases solides ensemble."></m
             </div>
         <Row className="align-items-center text-center" style={{marginTop:'4rem', paddingBottom:'4rem'}}>
           <div style={{display:'flex', justifyContent:'center'}}> 
-            <button className="button" onClick={() => window.location.href='/contact'}>
+            <button className="button" onClick={() => window.location.href='/contact/'}>
               Des questions ?
             </button>
           </div>

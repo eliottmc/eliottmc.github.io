@@ -5,40 +5,10 @@ import '../styles/HomePage.css';
 
 import david_gaston_bridge from '../assets/pictures_gaston_david/chien_maitre_ville_paris.webp';
 import gaston_head from '../assets/pictures_gaston_david/chien-ville-paris-vertical.webp';
-import icon from '../assets/niche.webp';
 
 const HomePage = () => {
   return (
     <>
-        <title>Éducateur et comportementaliste canin à Paris — David Macé</title>
-        <meta name="description" content="Éducateur canin et comportementaliste à Paris. Éducation positive pour chiens citadins, à domicile ou en extérieur. Premier appel téléphonique gratuit."></meta>
-        <link rel="icon" href={icon} />
-        <meta property="og:title" content="Éducateur et comportementaliste canin à Paris — David Macé" />
-        <meta property="og:description" content="Éducateur canin et comportementaliste à Paris. Éducation positive pour chiens citadins, à domicile ou en extérieur. Premier appel téléphonique gratuit." />
-        <meta property="og:url" content="https://davidmace.fr/" />
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:site_name" content="David Macé — Éducateur canin" />
-        <link rel="canonical" href="https://davidmace.fr/" />
-        <script type="application/ld+json">{`
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "David Macé — Éducateur canin comportementaliste",
-  "description": "Éducation positive pour chiens citadins à Paris.",
-  "url": "https://davidmace.fr",
-  "telephone": "+33684242829",
-  "email": "contact@davidmace.fr",
-  "areaServed": ["Paris", "Île-de-France"],
-  "priceRange": "€€",
-  "founder": {
-    "@type": "Person",
-    "name": "David Macé",
-    "jobTitle": "Éducateur canin comportementaliste",
-    "hasCredential": "ACACED, RSCH n°6621"
-  }
-}
-        `}</script>
       <div className={"banner-homepage"}>
           <Container data-scroll-index='1' style={{justifyContent: 'center', display: 'flex'}}>
             <div className="banner_homepage_content">
@@ -76,12 +46,12 @@ const HomePage = () => {
         
         <div className="button-container">  
           <Col>
-            <button className="button" onClick={() => window.location.href='/approche'}>
+            <button className="button" onClick={() => window.location.href='/approche/'}>
               À propos
             </button>
           </Col>
           <Col>
-            <button className="button" onClick={() => window.location.href='/contact'}>
+            <button className="button" onClick={() => window.location.href='/contact/'}>
               Premier échange
             </button>
           </Col>

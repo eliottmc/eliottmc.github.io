@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - master
+  # Permet de relancer un contrôle complet à la demande depuis l'onglet Actions.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,7 +14,10 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  # Ne pas interrompre un déploiement en cours : l'annuler laisse l'environnement
+  # Pages dans un état bancal et fait sauter le contrôle post-déploiement.
+  # C'est le réglage du workflow de référence de GitHub.
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -23,6 +28,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Historique complet : le sitemap date chaque page d'après son dernier
+          # commit (<lastmod>), ce qui demande plus que le dernier commit.
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -31,9 +40,15 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Build
+      - name: Lint
+        run: npm run lint
+
+      # `npm run build` prérend les pages puis lance scripts/verify-build.mjs :
+      # titres uniques, canonical exact, contenu présent sans JS, sitemap
+      # cohérent. En cas d'écart, le job s'arrête ici et rien n'est publié.
+      - name: Build and verify
         run: npm run build
 
       - name: Setup Pages
@@ -47,3 +62,18 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Dernier filet : on interroge le site réellement en ligne (codes HTTP,
+      # redirections, canonical). Le CDN peut mettre quelques secondes à se
+      # purger, d'où les tentatives successives.
+      - name: Check the live site
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if node scripts/check-live.mjs; then
+              exit 0
+            fi
+            echo "Tentative $attempt échouée, nouvel essai dans 30 s…"
+            sleep 30
+          done
+          echo "::error::Le site en ligne ne passe pas les contrôles d'indexation."
+          exit 1

@@ -1,13 +1,9 @@
 import React from 'react';
 import {Container, Row} from 'react-bootstrap';
 
-import icon from '../assets/niche.webp';
-
 const Legals = () => {
   return (
     <>
-        <title>David Macé - Éducateur comportementaliste canin</title>
-        <link rel="icon" href={icon}/>
       <div className={"banner"}>
           <div>
             <Container data-scroll-index='1' style={{textAlign:'center'}}>

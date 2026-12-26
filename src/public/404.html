@@ -1,12 +1,63 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
   <head>
-    <meta charset="utf-8">
-    <script>
-      // Sauvegarde le chemin demandé et redirige vers index.html
-      const path = window.location.pathname + window.location.search;
-      sessionStorage.setItem('redirectPath', path);
-      window.location.replace('/');  // ou '/nom-du-repo/' si sous-dossier
-    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page introuvable — David Macé, éducateur canin à Paris</title>
+    <!-- Page d'erreur volontairement statique et sans redirection.
+         L'ancienne version renvoyait vers « / » en JavaScript en mémorisant le
+         chemin demandé : Googlebot y voyait une redirection vers l'accueil,
+         puis l'accueil réécrivait l'URL vers le chemin de départ — la boucle
+         remontait dans la Search Console en « erreur liée à des redirections ».
+         Toutes les pages du site existent désormais en vrai fichier : ce
+         fichier ne sert plus qu'aux URL réellement inexistantes. -->
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f5f3ee;
+        color: #2b2b2b;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        text-align: center;
+        padding: 2rem;
+      }
+      h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+      p { margin: 0.5rem 0 1.5rem; }
+      nav a {
+        display: inline-block;
+        margin: 0.25rem 0.5rem;
+        color: #2b2b2b;
+      }
+      .home {
+        display: inline-block;
+        margin-top: 0.5rem;
+        padding: 0.6rem 1.4rem;
+        border: 1px solid #2b2b2b;
+        border-radius: 2rem;
+        text-decoration: none;
+        color: #2b2b2b;
+      }
+    </style>
   </head>
+  <body>
+    <main>
+      <h1>Cette page n’existe pas</h1>
+      <p>Le lien que vous avez suivi ne correspond à aucune page du site.</p>
+      <a class="home" href="/">Retour à l’accueil</a>
+      <nav>
+        <p>
+          <a href="/approche/">À propos</a>
+          <a href="/prestations/">Prestations</a>
+          <a href="/bilan/">Bilan</a>
+          <a href="/tarifs/">Tarifs</a>
+          <a href="/education/">Éducation positive</a>
+          <a href="/contact/">Contact</a>
+        </p>
+      </nav>
+    </main>
+  </body>
 </html>

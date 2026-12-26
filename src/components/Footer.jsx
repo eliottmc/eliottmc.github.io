@@ -14,7 +14,7 @@ const Footer = () => {
                 </Col>
                 <Col md={6}>
                     <p>&copy; {new Date().getFullYear()} David Macé - Tous droits réservés.</p>
-                    <p><a href="/legals" style={{"color":"#F5F3EE"}}>Mentions légales</a></p>
+                    <p><a href="/legals/" style={{"color":"#F5F3EE"}}>Mentions légales</a></p>
                     <p>Icon made by yut1655 from <a href="https://www.flaticon.com/" style={{"color":"#F5F3EE"}}>www.flaticon.com</a></p>
                     <p>Photos : Sylvie Biscioni</p>
                 </Col>

@@ -21,5 +21,14 @@
     "react": {
       "version": "detect"
     }
-  }
+  },
+  "overrides": [
+    {
+      "files": ["scripts/**/*.mjs"],
+      "env": {
+        "browser": false,
+        "node": true
+      }
+    }
+  ]
 }

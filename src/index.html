@@ -3,21 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Éducateur et comportementaliste canin à Paris — David Macé</title>
-    <!-- Fallback SEO servi dans le HTML brut (1re passe Googlebot, avant exécution du JS).
-         data-react-helmet permet à react-helmet de remplacer cette meta au lieu de la dupliquer
-         sur les routes internes, qui injectent leur propre description. -->
-    <meta name="description" data-react-helmet="true" content="Éducateur canin et comportementaliste à Paris. Éducation positive pour chiens citadins, à domicile ou en extérieur. Premier appel téléphonique gratuit.">
+    <link rel="icon" href="/favicon.ico" />
+    <!-- Titre et description sont injectés par page au build
+         (scripts/build.mjs). Ne rien coder en dur ici : la balise serait
+         dupliquée sur les huit pages, et navigateur comme Google retiendraient
+         la première — donc la mauvaise. -->
+    <!--seo-head-->
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="./index.jsx"></script>
-    <script>
-      const redirect = sessionStorage.getItem('redirectPath');
-      if (redirect) {
-        sessionStorage.removeItem('redirectPath');
-        window.history.replaceState(null, '', redirect);
-      }
-    </script>
   </body>
 </html>

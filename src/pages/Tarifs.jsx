@@ -4,22 +4,10 @@ import {Container, Row, Col} from 'react-bootstrap';
 import '../styles/Tarifs.css';
 
 import maliboo from '../assets/pictures_gaston_david/maliboo_chien_heureux_education_positive.webp';
-import icon from '../assets/niche.webp';
 
 const Tarifs = () => {
   return (
     <>
-        <title>Tarifs éducateur canin à Paris — David Macé</title>
-        <meta name="description" content="Séance individuelle 60 €. Bilan comportemental complet 150 €. Frais de
-déplacement inclus à Paris et proche banlieue. Remise refuge/association."></meta>
-        <link rel="icon" href={icon}/>
-        <meta property="og:title" content="Tarifs éducateur canin à Paris — David Macé" />
-        <meta property="og:description" content="Séance individuelle 60 €. Bilan comportemental complet 150 €. Frais de déplacement inclus à Paris et proche banlieue. Remise refuge/association." />
-        <meta property="og:url" content="https://davidmace.fr/tarifs" />
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:site_name" content="David Macé — Éducateur canin" />
-        <link rel="canonical" href="https://davidmace.fr/tarifs" />
       <div className={"banner"}>
         <div>
           <Container data-scroll-index='1' style={{textAlign:'center'}}>
@@ -70,7 +58,7 @@ déplacement inclus à Paris et proche banlieue. Remise refuge/association."></m
             </div>
             <Row className="align-items-center text-center" style={{marginTop:'4rem', paddingBottom:'4rem'}}>
               <div style={{display:'flex', justifyContent:'center'}}> 
-                <button className="button" onClick={() => window.location.href='/contact'}>
+                <button className="button" onClick={() => window.location.href='/contact/'}>
                   Premier échange gratuit
                 </button>
               </div>
